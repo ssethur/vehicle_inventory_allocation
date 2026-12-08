@@ -1,8 +1,32 @@
-@Repository
-public class inventoryRepository{
-@Lock(LocakModetype=PESSIMISTIC.WRITE)
-@Query(Select *from vehicle v where vin=:vin)
-Optional<Vehicle> findvinforupdate(){
-  @Param("vin") String vin;
- }
+@Configuration
+@EnableTransactionManagement
+@EnableJpaRepositories(
+basePackage="com.demo.test.primary.repository",
+entityManagerFactoryRef="primaryEntityManagerFactory",
+transactionManagerRef="primaryTransactionManager"
+)
+public class PrimaryDbConfig{
+
+@Primary
+@Bean(name="PrimaryDataSource")
+@ConfigurationProperty(prefix="spring.datasource.primary")
+public DataSource dataSource(){
+  return DataSourceBuilder.create().build();
+}
+
+@Primary
+@Bean(name="PrimaryEntityManagerFactory")
+public LocalContainerEntityManagerFactoryBean entityManagerFactory(EntityManagerFactoryBuilder builder,@Qualifier("PrimaryDataSource") DataSource dataSource ){
+  builder()
+.dataSource(dataSource)
+.package("com.demo.test.primary.repository")
+.persistanceUnit("primary")
+.build();
+}
+
+@Primary
+@Bean(name="PrimaryTransactionManager")
+public TransactionManager transactionManager(@Qualifier("PrimaryEntityManagerFactory") EntityManagerFactory entityManagerFactory){
+  return new JpaTransactionManager(entityManagerFactory);
+}
 }
