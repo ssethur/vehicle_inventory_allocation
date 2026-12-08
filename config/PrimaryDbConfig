@@ -1,1 +1,11 @@
+public class PrimaryDbConfig{
+public DataSource dataSource(){
 
+}
+public LocalContainerEntityManagerFactoryBean entityManagerFactory(){
+
+}
+public PlatformTransactionManager transactionManager(){
+
+}
+}
