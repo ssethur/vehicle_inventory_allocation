@@ -40,5 +40,5 @@ interface InventoryService{
     boolean checkAvailability(String model);
 }
 InventoryService inventoryService =()->true;
-System.out.primtln(checkAvailability(String model));
+System.out.println(checkAvailability(String model));
 }
