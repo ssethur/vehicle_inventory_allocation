@@ -1,0 +1,15 @@
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+public class Vehicle {
+
+    private int vin;
+    private String model;
+    private String variant;
+   
+    @JsonIgnore
+     private String color; 
+
+    @JsonIgnore
+    private long mileage;
+
+   }
