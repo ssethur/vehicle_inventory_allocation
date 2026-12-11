@@ -1,0 +1,27 @@
+
+import java.util.Arrays;
+import java.util.List;
+
+public class InventoryController extends InventoryService {
+
+    public void executeMethods() {
+
+        // Java 8 Stream
+        List<Runnable> methods = Arrays.asList(
+            this::publicMethod,
+            this::protectedMethod,
+            this::executePrivateMethod
+        );
+
+        methods.stream()
+               .forEach(Runnable::run);
+    }
+
+    public static void main(String[] args) {
+
+        InventoryController controller =
+                new InventoryController();
+
+        controller.executeMethods();
+    }
+}
